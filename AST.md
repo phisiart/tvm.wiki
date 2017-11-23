@@ -1,4 +1,3 @@
-```
 TypeCode ::= Int
            | UInt
            | Float
@@ -11,26 +10,32 @@ Type (
     handle : Wat?    // Wat?
 )
 
-Expr ::= IntImm
-       | UIntImm
-       | FloatImm
-       | StringImm
+CallType ::= Extern
+           | ExternCPlusPlus
+           | PureExtern
+           | Halide
+           | Intrinsic
+           | PureIntrinsic
+
+Expr ::= IntImm ^
+       | UIntImm ^
+       | FloatImm ^
+       | StringImm ^
        | Cast
-       | BinaryOpNode
-       | CmpOpNode
-       | And
-       | Or
-       | Not
-       | Select
-       | Load
-       | Ramp
-       | Broadcast
-       | Let
-       | Call
+       | Add | Sub | Mul | Div | Mod ^
+       | Min | Max ^
+       | EQ | NE | LT | LE | GT | GE ^
+       | And | Or | Not
+       | Select (condition : Expr, true_value : Expr, false_value : Expr)
+       | Load (buffer_var : VarExpr, index : Expr, predicate : Expr)
+       | Ramp (base : Expr, stride : Expr, lanes : Int)
+       | Broadcast (value : Expr, lanes : Int)
+       | Let (var : VarExpr, value : Expr, body : Expr)
+       | Call (name : String, args : [Expr], call_type : CallType)
        | Variable
        | Shuffle
 
-Stmt ::= LetStmt (var : Var, value : Expr, body : Stmt)
+Stmt ::= LetStmt (var : VarExpr, value : Expr, body : Stmt)
        | AttrStmt ??
        | AssertStmt
        | ProducerConsumerStmt
@@ -39,9 +44,10 @@ Stmt ::= LetStmt (var : Var, value : Expr, body : Stmt)
        | Allocate
        | Free
        | Realize
-       | Block
+       | Block (first : Stmt, rest : Stmt)
        | IfThenElse
-       | Evaluate
-       | For
-       | Prefetch
-```
+       | Evaluate (value : Expr)
+       | For (loop_var : VarExpr, min : Expr, extent : Expr,
+              for_type : ForType, device_api : DeviceAPI, body : Stmt)
+       | Prefetch (func : FunctionRef, value_index : Int,
+                   type : Type, bounds : Region)
