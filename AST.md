@@ -1,3 +1,4 @@
+```
 TypeCode ::= Int
            | UInt
            | Float
@@ -51,3 +52,4 @@ Stmt ::= LetStmt (var : VarExpr, value : Expr, body : Stmt)
               for_type : ForType, device_api : DeviceAPI, body : Stmt)
        | Prefetch (func : FunctionRef, value_index : Int,
                    type : Type, bounds : Region)
+```
